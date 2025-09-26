@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Master - Умная математическая игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+<!-- Модальное окно авторизации -->
+<div id="authModal" class="modal" style="display:flex;">
+    <div class="modal-content">
+        <div id="authForm">
+            <h2>🔐 Вход в аккаунт</h2>
+            <div class="auth-form">
+                <input type="text" id="authUsername" placeholder="Ваш логин">
+                <input type="password" id="authPassword" placeholder="Ваш пароль">
+                <button onclick="login()" class="btn primary">Войти в аккаунт</button>
+                <p style="text-align:center;margin-top:15px;">
+                    Нет аккаунта? <a href="#" onclick="showRegister()">Создать новый</a>
+                </p>
+            </div>
+        </div>
+        
+        <div id="registerForm" style="display:none;">
+            <h2>🎮 Регистрация</h2>
+            <div class="auth-form">
+                <input type="text" id="regUsername" placeholder="Придумайте логин">
+                <input type="password" id="regPassword" placeholder="Придумайте пароль">
+                <input type="password" id="regConfirmPassword" placeholder="Повторите пароль">
+                
+                <label>🌍 Страна:</label>
+                <select id="regCountry" onchange="onCountryChange()">
+                    <option value="">Выберите страну</option>
+                </select>
+                
+                <label>🏙️ Город:</label>
+                <select id="regCity">
+                    <option value="">Выберите город</option>
+                </select>
+                
+                <label>📅 Дата рождения:</label>
+                <input type="date" id="birthDate" max="2023-12-31" required>
+                <small style="color: #666;">* Для контроля игрового времени</small>
+                
+                <button onclick="register()" class="btn primary">Создать аккаунт</button>
+                <p style="text-align:center;margin-top:15px;">
+                    Есть аккаунт? <a href="#" onclick="showLogin()">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Верхняя панель -->
+<div class="top-panel">
+    <div class="user-info">
+        <span id="userGreeting">Гость</span>
+        <div class="user-controls">
+            <button class="btn ghost" onclick="showProfile()">👤 Профиль</button>
+            <button class="btn ghost" onclick="showAchievements()">🏆 Достижения</button>
+            <button class="btn ghost" onclick="showFriends()">👥 Друзья</button>
+            <button class="btn ghost" onclick="showMultiplayerMenu()">🎮 Мультиплеер</button>
+            <button class="btn ghost" onclick="showLeaderboard()">🏆 Топ игроков</button>
+            <button class="btn ghost" onclick="logout()">🚪 Выйти</button>
+            <button class="btn ghost" onclick="toggleTheme()">🌓 Тема</button>
+        </div>
+    </div>
+</div>
+
+<!-- Таймер родительского контроля -->
+<div id="timeLimitDisplay" style="display: none;"></div>
+
+<div class="app">
+    <h1>🧮 Math Master - Умная математика</h1>
+    
+    <!-- Режимы игры -->
+    <div class="game-modes">
+        <div class="mode-card active" onclick="setGameMode('normal')">
+            <div class="mode-icon">🏁</div>
+            <h3>Обычный</h3>
+            <p>Классический режим</p>
+        </div>
+        <div class="mode-card" onclick="setGameMode('survival')">
+            <div class="mode-icon">💖</div>
+            <h3>Выживание</h3>
+            <p>3 жизни, одна ошибка - конец</p>
+        </div>
+        <div class="mode-card" onclick="setGameMode('accuracy')">
+            <div class="mode-icon">🎯</div>
+            <h3>Точность</h3>
+            <p>Только 100% правильные ответы</p>
+        </div>
+        <div class="mode-card" onclick="setGameMode('sprint')">
+            <div class="mode-icon">⚡</div>
+            <h3>Спринт</h3>
+            <p>30 секунд на максимум примеров</p>
+        </div>
+    </div>
+
+    <!-- Отображение жизней -->
+    <div id="livesDisplay" class="lives-display">
+        <h3>Жизни:</h3>
+        <div class="hearts">
+            <span class="heart">💖</span>
+            <span class="heart">💖</span>
+            <span class="heart">💖</span>
+        </div>
+    </div>
+
+    <!-- Настройки игры -->
+    <div class="game-settings">
+        <div class="setting-group">
+            <label>Сложность:</label>
+            <select id="difficulty">
+                <option value="easy">Легкая</option>
+                <option value="medium" selected>Средняя</option>
+                <option value="hard">Сложная</option>
+            </select>
+        </div>
+
+        <div class="setting-group">
+            <label>Операции:</label>
+            <div class="operations">
+                <label><input type="checkbox" value="+" checked> +</label>
+                <label><input type="checkbox" value="-" checked> -</label>
+                <label><input type="checkbox" value="*" checked> ×</label>
+                <label><input type="checkbox" value="/" checked> ÷</label>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label>Время (сек):</label>
+            <input type="number" id="duration" value="60" min="10" max="300">
+        </div>
+
+        <div class="setting-group">
+            <label>Отрицательные:</label>
+            <select id="negatives">
+                <option value="no" selected>Нет</option>
+                <option value="yes">Да</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Управление игрой -->
+    <div class="game-controls">
+        <button id="startBtn" class="btn primary big" onclick="startGame()">🎮 Начать игру</button>
+        <button id="stopBtn" class="btn danger big" onclick="stopGame()" disabled>⏹️ Остановить</button>
+    </div>
+
+    <!-- Таймер -->
+    <div class="timer-container">
+        <div class="timer">
+            <div id="bar" class="bar"></div>
+        </div>
+        <div id="timeText" class="timer-text">01:00</div>
+    </div>
+
+    <!-- Игровое поле -->
+    <div id="equation" class="equation">Выберите режим и нажмите "Начать игру"!</div>
+
+    <div class="answer-section">
+        <input type="number" id="answer" placeholder="Введите ответ" disabled>
+        <div class="answer-buttons">
+            <button id="submitBtn" class="btn primary" onclick="submitAnswer()" disabled>✅ Ответить</button>
+            <button id="skipBtn" class="btn danger" onclick="skipAnswer()" disabled>⏭️ Пропустить</button>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div id="feedback" class="feedback"></div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="score">0</div>
+            <div class="stat-label">Решено</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="streak">0</div>
+            <div class="stat-label">Серия</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="accuracy">0%</div>
+            <div class="stat-label">Точность</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="speed">0.0</div>
+            <div class="stat-label">пример/мин</div>
+        </div>
+    </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="game.js"></script>
+<script src="multiplayer.js"></script>
+<script src="leaderboard.js"></script>
+</body>
+</html>

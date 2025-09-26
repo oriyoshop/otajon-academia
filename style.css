@@ -1,0 +1,580 @@
+:root {
+    --gap: 14px;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+    --bg: #f6f7fb;
+    --panel: #fff;
+    --text: #333;
+    --primary: #1a73e8;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+}
+
+body.light { 
+    --bg: #f6f7fb; 
+    --panel: #fff; 
+    --text: #333; 
+    --primary: #1a73e8; 
+    --danger: #ef4444; 
+    --success: #10b981; 
+    --warning: #f59e0b;
+    --info: #3b82f6;
+}
+
+body.dark { 
+    --bg: #1e1e2f; 
+    --panel: #2c2c44; 
+    --text: #eee; 
+    --primary: #4facfe; 
+    --danger: #f87171; 
+    --success: #34d399; 
+    --warning: #fbbf24;
+    --info: #60a5fa;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* Таймер родительского контроля */
+#timeLimitDisplay {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #51cf66;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: none;
+    font-size: 14px;
+}
+
+body.dark #timeLimitDisplay {
+    background: #2b8a3e;
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.auth-form input, .auth-form select {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.auth-form label {
+    font-weight: bold;
+    margin-bottom: -10px;
+}
+
+.auth-form small {
+    font-size: 12px;
+    margin-top: -10px;
+}
+
+/* Верхняя панель */
+.top-panel {
+    background: var(--primary);
+    color: white;
+    padding: 15px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.user-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Основное приложение */
+.app {
+    max-width: 1000px;
+    margin: 80px auto 20px;
+    padding: 20px;
+}
+
+/* Кнопки */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn.primary { background: var(--primary); color: white; }
+.btn.danger { background: var(--danger); color: white; }
+.btn.success { background: var(--success); color: white; }
+.btn.warning { background: var(--warning); color: white; }
+.btn.info { background: var(--info); color: white; }
+.btn.ghost { background: transparent; border: 1px solid #ddd; color: var(--text); }
+.btn.big { padding: 15px 25px; font-size: 16px; }
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Режимы игры */
+.game-modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.mode-card {
+    background: var(--panel);
+    padding: 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow);
+}
+
+.mode-card.active {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+}
+
+.mode-icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+/* Настройки игры */
+.game-settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    border: 1px solid #eee;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.operations {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.operations label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.operations input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Управление игрой */
+.game-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+/* Таймер */
+.timer-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.timer {
+    height: 8px;
+    background: #edf0f7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.bar {
+    height: 100%;
+    background: var(--primary);
+    width: 100%;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 0.1s linear;
+}
+
+.timer-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Жизни */
+.lives-display {
+    text-align: center;
+    margin: 15px 0;
+    padding: 15px;
+    background: #fff3f3;
+    border-radius: 10px;
+    display: none;
+}
+
+.lives-display h3 {
+    margin-bottom: 10px;
+    color: var(--danger);
+}
+
+.hearts {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 2em;
+}
+
+.heart {
+    transition: all 0.3s ease;
+}
+
+/* Уравнение */
+.equation {
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    margin: 30px 0;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+/* Ответ */
+.answer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+#answer {
+    width: 200px;
+    font-size: 1.5em;
+    padding: 15px;
+    text-align: center;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.answer-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Статистика */
+.feedback {
+    text-align: center;
+    min-height: 40px;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 20px 0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.feedback.ok { background: #d1fae5; color: #065f46; }
+.feedback.bad { background: #fee2e2; color: #991b1b; }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    background: var(--panel);
+    border-radius: 10px;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Достижения */
+.achievement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--panel);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 10000;
+    max-width: 350px;
+}
+
+.achievement-notification.show {
+    transform: translateX(0);
+}
+
+.achievement-icon {
+    font-size: 2.5em;
+}
+
+.achievement-content {
+    flex: 1;
+}
+
+.achievement-title {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 0.9em;
+}
+
+.achievement-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 2px 0;
+}
+
+.achievement-desc {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    gap: 15px;
+    background: #f9f9f9;
+}
+
+.achievement-item.earned {
+    background: #e8f5e8;
+    border-left: 4px solid var(--success);
+}
+
+.achievement-item.locked {
+    background: #f0f0f0;
+    opacity: 0.6;
+}
+
+.achievement-status {
+    font-size: 1.5em;
+}
+
+/* Рейтинговая система */
+.league-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-left: 10px;
+    font-size: 0.8em;
+}
+
+.bronze { background: #cd7f32; color: white; }
+.silver { background: #c0c0c0; color: black; }
+.gold { background: #ffd700; color: black; }
+.platinum { background: #e5e4e2; color: black; }
+.master { background: linear-gradient(45deg, #667eea, #764ba2); color: white; }
+
+/* Мультиплеер */
+.multiplayer-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.room-item {
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.room-item:hover {
+    background: #f9f9f9;
+    transform: translateY(-2px);
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    margin: 5px 0;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+/* Карточки городов и стран */
+.location-card {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--info);
+    color: white;
+    border-radius: 15px;
+    font-size: 0.8em;
+    margin: 2px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .app { margin: 70px 10px 10px; padding: 15px; }
+    .game-modes { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .equation { font-size: 2em; }
+    .user-info { flex-direction: column; gap: 10px; }
+    .user-controls { justify-content: center; }
+    #timeLimitDisplay { top: 80px; right: 10px; font-size: 12px; padding: 8px 12px; }
+    .achievement-notification { max-width: 300px; right: 10px; }
+    .multiplayer-tabs { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .equation { font-size: 1.5em; }
+    #answer { width: 100%; }
+    .game-controls, .answer-buttons { flex-direction: column; width: 100%; }
+    .btn { width: 100%; }
+    .modal-content { padding: 20px; margin: 10px; }
+    .user-controls { flex-direction: column; width: 100%; }
+}
